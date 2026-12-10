@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist.zip
+*.tsbuildinfo
+
+# Logs & editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local helper scripts & raw source documents/images (already optimized in public/assets/)
+.antigravity/
+assets/
+Profile các Chương trình/
+Thiết Kế Landing Page 3D.docx
+Build_Up_Cloudflare.bat
+Mo_Landing_Page.bat
+939674409_1849213660010992_4192323514863520226_n.jpg
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
