@@ -1,0 +1,17 @@
+/* Scoped typography & glass refinements for hidden /tu_vi/ page only */
+
+.tuvi-root .font-serif,
+.tuvi-root .tuvi-title {
+  font-family: 'Lora', 'Be Vietnam Pro', 'Inter', serif;
+  font-optical-sizing: auto;
+}
+
+.tuvi-root .italic {
+  font-style: italic;
+}
+
+/* Keep Vietnamese stacked diacritics crisp with generous line height inside quotes/verses */
+.tuvi-root p.font-serif,
+.tuvi-root div.font-serif {
+  line-height: 1.6;
+}

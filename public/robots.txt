@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /tu_vi/
 
 Sitemap: https://nguyenphamvietanh.io.vn/sitemap.xml

@@ -8,7 +8,7 @@
   }
 
   html {
-    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
@@ -21,9 +21,12 @@
 
   body {
     overflow-x: hidden;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   h1, h2, h3, h4 {
+    font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 

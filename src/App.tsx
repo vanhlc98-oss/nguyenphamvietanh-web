@@ -637,6 +637,67 @@ export function App() {
       </section>
 
       {/* =================================================================
+          MỤC 1.5. NỔI BẬT HƯƠNG VIỆT – CLS: BỘ 12 TIẾT CỐT LÕI & TỦ SÁCH AI (QĐ 2422)
+          Nằm ngay dưới Hero Banner và ngay trên 3 chương trình chính
+          ================================================================= */}
+      <section
+        id="hoc-lieu-ai-2422"
+        className="relative z-10 border-t border-slate-200/70 bg-white/85 py-7 sm:py-10 dark:border-slate-800/70 dark:bg-[#040915]/85"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-[#0F2A4A] via-[#133863] to-cyan-900 p-5 sm:p-7 text-white shadow-xl">
+            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+              <div className="space-y-3 lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F97316] px-3 py-0.5 text-[11px] font-extrabold text-white">
+                    Mới · Hương Việt – CLS
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold text-cyan-200">
+                    QĐ 2422/QĐ-BGDĐT &amp; CV 5588 · GS.TS Lê Anh Vinh
+                  </span>
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl lg:text-[28px] font-extrabold leading-snug text-white">
+                  Bộ Học Liệu 12 Tiết Cốt Lõi &amp; Tủ Sách Tương Tác Giáo Dục AI (Lớp 1–12)
+                </h2>
+                <p className="text-xs sm:text-sm leading-relaxed text-slate-200">
+                  Gỡ rối khâu soạn bài AI cho thầy cô: trọn bộ <strong>144 tài liệu</strong> (Slide, Kế hoạch bài dạy 45 phút, Phiếu học tập A4, Thẻ tình huống, Bao thư, Thuyết minh &amp; Phụ lục) tải về dùng ngay + tra cứu nhanh <strong>34 cổng Sở GD&amp;ĐT</strong> theo địa phương.
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <a
+                    href="/giao-duc-ai-12-tiet/"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F97316] px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-orange-500/25 hover:bg-orange-600 transition"
+                  >
+                    <span>Xem chi tiết Bộ 12 tiết &amp; Tủ sách</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href="/giao-duc-ai-12-tiet/#cong-dia-phuong"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20 transition"
+                  >
+                    Tra cứu 34 Cổng Tỉnh/Thành
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <a
+                  href="/giao-duc-ai-12-tiet/"
+                  className="group block overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-1.5 shadow-lg"
+                >
+                  <img
+                    src="/assets/giao-duc-ai/kho-hoc-lieu-144.jpg"
+                    alt="Kho học liệu 12 tiết cốt lõi Giáo dục AI do GS.TS Lê Anh Vinh biên soạn trên CLS"
+                    loading="lazy"
+                    className="aspect-video w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================
           MỤC 2. #chuong-trinh (3 card chính: #cong-chuc, #giao-vien, #lanh-dao + hàng phụ Tỉnh/Thành)
           ================================================================= */}
       <section

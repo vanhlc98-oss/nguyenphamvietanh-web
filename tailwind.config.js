@@ -3,13 +3,14 @@ export default {
   darkMode: 'class',
   content: [
     "./index.html",
+    "./*/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
-        display: ['"Space Grotesk"', '"Be Vietnam Pro"', 'sans-serif'],
+        sans: ['"Inter"', '"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+        display: ['"Be Vietnam Pro"', '"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
         dark: {

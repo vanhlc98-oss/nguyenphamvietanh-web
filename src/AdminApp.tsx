@@ -21,7 +21,9 @@ import {
   CheckCircle2,
   CloudUpload,
   LogOut,
+  Building2,
 } from 'lucide-react';
+import { AdminAssetsTab } from './components/AdminAssetsTab';
 import {
   AdminFieldEventItem,
   NewsSectionConfig,
@@ -80,7 +82,7 @@ export function AdminApp() {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
 
-  const [activeTab, setActiveTab] = useState<'editor' | 'settings'>('editor');
+  const [activeTab, setActiveTab] = useState<'editor' | 'assets' | 'settings'>('editor');
   const [selectedId, setSelectedId] = useState<string>(initialState.events[0]?.id || '');
   const [draft, setDraft] = useState<AdminFieldEventItem>(
     initialState.events[0] || createEmptyArticle()
@@ -344,6 +346,17 @@ export function AdminApp() {
               }`}
             >
               <Newspaper className="h-4 w-4" /> Bài viết ({events.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('assets')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold transition ${
+                activeTab === 'assets'
+                  ? 'bg-[#0F172A] text-white'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              <Building2 className="h-4 w-4" /> Tài sản công
             </button>
             <button
               type="button"
@@ -722,6 +735,12 @@ export function AdminApp() {
               </div>
             </div>
           </div>
+        ) : activeTab === 'assets' ? (
+          <AdminAssetsTab
+            appsScriptUrl={config.appsScriptUrl}
+            adminPin={config.adminPin}
+            onToast={showToast}
+          />
         ) : (
           /* TAB 2: THIẾT LẬP & XUẤT BẢN */
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

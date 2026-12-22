@@ -11,6 +11,9 @@ const MPA_PATHS = new Set([
   '/bai-giang-dien-tu',
   '/ke-toan-qlts',
   '/tu-van-ai',
+  '/giao-duc-ai-12-tiet',
+  '/tra-cuu-tai-san',
+  '/moi-tai-san',
 ]);
 
 const path = window.location.pathname;

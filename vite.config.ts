@@ -9,6 +9,10 @@ const MPA_ROUTES = new Set([
   '/bai-giang-dien-tu',
   '/ke-toan-qlts',
   '/tu-van-ai',
+  '/giao-duc-ai-12-tiet',
+  '/tra-cuu-tai-san',
+  '/moi-tai-san',
+  '/tu_vi',
 ]);
 
 function mpaTrailingSlashPlugin(): Plugin {
@@ -53,6 +57,10 @@ export default defineConfig({
         baiGiangDienTu: 'bai-giang-dien-tu/index.html',
         keToanQlts: 'ke-toan-qlts/index.html',
         tuVanAi: 'tu-van-ai/index.html',
+        giaoDucAi12Tiet: 'giao-duc-ai-12-tiet/index.html',
+        traCuuTaiSan: 'tra-cuu-tai-san/index.html',
+        moiTaiSan: 'moi-tai-san/index.html',
+        tuVi: 'tu_vi/index.html',
       },
     },
   },

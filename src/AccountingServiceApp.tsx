@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Award,
   Calculator,
   CheckCircle2,
   FileSpreadsheet,
   Lock,
   MessageCircle,
+  Search,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -114,6 +116,24 @@ export function AccountingServiceApp() {
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-orange-500/40 bg-orange-50 px-5 py-3 text-sm font-bold text-orange-700 transition hover:bg-[#F97316] hover:text-white dark:bg-orange-500/15 dark:text-orange-300"
               >
                 <FileSpreadsheet className="h-4 w-4" /> Tích chọn phần việc cần làm thay
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href="/tra-cuu-tai-san/"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cyan-500/35 bg-cyan-50/90 px-4 py-2 text-xs sm:text-sm font-bold text-cyan-800 transition hover:bg-cyan-600 hover:text-white dark:bg-cyan-500/15 dark:text-cyan-200 dark:hover:bg-cyan-500 dark:hover:text-slate-950"
+              >
+                <Search className="h-4 w-4" />
+                <span>Tra cứu hồ sơ đơn vị (Link ghim / SĐT)</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="/moi-tai-san/"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 transition hover:border-orange-300 hover:text-orange-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              >
+                <Award className="h-4 w-4 text-orange-500" />
+                <span>Trang mời đơn vị dùng trọn gói</span>
               </a>
             </div>
           </div>
