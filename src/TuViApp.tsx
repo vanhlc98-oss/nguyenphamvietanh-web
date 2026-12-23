@@ -5,6 +5,7 @@ import { InputForm, type SavedChartRecord } from './components/tuvi/InputForm.ts
 import { PalaceDetailPanel } from './components/tuvi/PalaceDetailPanel.tsx';
 import { ReportTabs } from './components/tuvi/ReportTabs.tsx';
 import { buildChart } from './tuvi/engine.ts';
+import { logTuViChartView } from './tuvi/logger.ts';
 import { analyzeChart } from './tuvi/matcher.ts';
 import type { ChartInput } from './tuvi/types.ts';
 
@@ -99,6 +100,15 @@ export default function TuViApp() {
     setHistory(nextHistory);
     saveHistory(nextHistory);
 
+    // Log thông tin lượt lập lá số qua script có sẵn (/api/lead -> Google Sheets Webhook)
+    try {
+      const loggedChart = buildChart(normalized);
+      const loggedAnalysis = analyzeChart(loggedChart);
+      logTuViChartView(normalized, loggedChart, loggedAnalysis);
+    } catch {
+      // Bỏ qua nếu dữ liệu lỗi hoặc mất mạng
+    }
+
     setTimeout(() => {
       chartRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
@@ -167,8 +177,7 @@ export default function TuViApp() {
           </h1>
           <p className="mx-auto mt-2.5 max-w-xl text-xs leading-relaxed text-slate-400 sm:text-sm">
             An sao trực tiếp trên trình duyệt theo chuẩn Nam phái Việt Nam, đối chiếu luận giải từ{' '}
-            <span className="italic text-slate-300">Tử Vi Đẩu Số Toàn Thư</span> (biên tập hiện đại,
-            không lưu dữ liệu lên máy chủ).
+            <span className="italic text-slate-300">Tử Vi Đẩu Số Toàn Thư</span> (biên tập hiện đại).
           </p>
         </header>
 
@@ -253,8 +262,8 @@ export default function TuViApp() {
         {/* Footer & Disclaimer */}
         <footer className="mt-12 border-t border-white/5 pt-5 text-center text-[11px] leading-relaxed text-slate-500">
           Nội dung được tổng hợp từ thư tịch cổ mang tính tham khảo văn hóa và tự chiêm nghiệm, không
-          thay thế tư vấn y tế, tài chính hay pháp lý. Toàn bộ phép tính thực hiện trên trình duyệt của
-          bạn.
+          thay thế tư vấn y tế, tài chính hay pháp lý. Toàn bộ phép tính thực hiện trên trình duyệt;
+          lượt lập lá số được ghi nhận để thống kê và cải thiện trải nghiệm.
         </footer>
       </div>
     </div>

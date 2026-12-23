@@ -167,7 +167,7 @@ export const MENH_CHU_BY_BRANCH: readonly string[] = [
   'Cự Môn',     // Hợi
 ];
 
-/** Thân chủ theo Địa Chi năm sinh */
+/** Thân chủ theo Địa Chi năm sinh (Tý: Linh Tinh, Ngọ: Hỏa Tinh) */
 export const THAN_CHU_BY_BRANCH: readonly string[] = [
   'Linh Tinh',   // Tý
   'Thiên Tướng', // Sửu
@@ -175,7 +175,7 @@ export const THAN_CHU_BY_BRANCH: readonly string[] = [
   'Thiên Đồng',  // Mão
   'Văn Xương',   // Thìn
   'Thiên Cơ',    // Tị
-  'Linh Tinh',   // Ngọ
+  'Hỏa Tinh',    // Ngọ
   'Thiên Tướng', // Mùi
   'Thiên Lương', // Thân
   'Thiên Đồng',  // Dậu

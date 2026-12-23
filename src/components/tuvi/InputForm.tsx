@@ -27,6 +27,10 @@ interface InputFormProps {
   onDeleteHistory: (id: string) => void;
 }
 
+function daysInSolarMonth(month: number, year: number): number {
+  return new Date(year, month, 0).getDate();
+}
+
 export const InputForm: React.FC<InputFormProps> = ({
   value,
   onChange,
@@ -53,10 +57,23 @@ export const InputForm: React.FC<InputFormProps> = ({
         return null;
       }
       if (value.calendarType === 'solar') {
+        const maxSolar = daysInSolarMonth(value.month, value.year);
+        if (value.day > maxSolar) {
+          return `Tháng ${value.month}/${value.year} Dương lịch chỉ có ${maxSolar} ngày.`;
+        }
         const l = solarToLunar(value.day, value.month, value.year);
         return `Âm lịch tương ứng: ${l.day}/${l.month}${l.isLeap ? ' (nhuận)' : ''}/${l.year}`;
       }
       const s = lunarToSolar(value.day, value.month, value.year, Boolean(value.isLeapMonth));
+      const checkBack = solarToLunar(s.day, s.month, s.year);
+      if (
+        checkBack.day !== value.day ||
+        checkBack.month !== value.month ||
+        checkBack.year !== value.year ||
+        checkBack.isLeap !== Boolean(value.isLeapMonth)
+      ) {
+        return `Tháng ${value.month}${value.isLeapMonth ? ' nhuận' : ''}/${value.year} Âm lịch chỉ có 29 ngày.`;
+      }
       return `Dương lịch tương ứng: ${s.day}/${s.month}/${s.year}`;
     } catch (err) {
       return err instanceof Error ? err.message : null;
@@ -99,14 +116,31 @@ export const InputForm: React.FC<InputFormProps> = ({
       setError('Tháng sinh chỉ từ 1 đến 12.');
       return;
     }
-    const maxDay = value.calendarType === 'lunar' ? 30 : 31;
-    if (value.day < 1 || value.day > maxDay) {
-      setError(`Ngày sinh chỉ từ 1 đến ${maxDay}.`);
+    if (value.calendarType === 'solar') {
+      const maxSolar = daysInSolarMonth(value.month, value.year);
+      if (value.day < 1 || value.day > maxSolar) {
+        setError(`Tháng ${value.month}/${value.year} Dương lịch chỉ có từ ngày 1 đến ${maxSolar}.`);
+        return;
+      }
+    } else if (value.day < 1 || value.day > 30) {
+      setError('Ngày sinh Âm lịch chỉ từ 1 đến 30.');
       return;
     }
     try {
-      if (value.calendarType === 'lunar' && value.isLeapMonth) {
-        lunarToSolar(value.day, value.month, value.year, true);
+      if (value.calendarType === 'lunar') {
+        const s = lunarToSolar(value.day, value.month, value.year, Boolean(value.isLeapMonth));
+        const verify = solarToLunar(s.day, s.month, s.year);
+        if (
+          verify.day !== value.day ||
+          verify.month !== value.month ||
+          verify.year !== value.year ||
+          verify.isLeap !== Boolean(value.isLeapMonth)
+        ) {
+          setError(
+            `Tháng ${value.month}${value.isLeapMonth ? ' nhuận' : ''}/${value.year} Âm lịch chỉ có 29 ngày.`
+          );
+          return;
+        }
       }
       setError(null);
       onSubmit(value);
@@ -320,7 +354,7 @@ export const InputForm: React.FC<InputFormProps> = ({
                 onChange={(e) => updateField('isEarlyZi', e.target.checked)}
                 className="h-3.5 w-3.5 rounded border-white/20 bg-transparent accent-amber-300"
               />
-              Sinh 23:00–23:59 (Tý sớm)
+              Sinh 23:00–23:59 (Tý đêm — tính sang ngày kế)
             </label>
           )}
           {value.calendarType === 'lunar' && leapMonthOfYear === value.month && (
@@ -380,14 +414,14 @@ export const InputForm: React.FC<InputFormProps> = ({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-[11px] text-slate-400">Bảng Tứ Hóa</label>
+            <label className="mb-1 block text-[11px] text-slate-400">Hệ phái (Tứ Hóa, Khôi Việt, Hỏa Linh)</label>
             <select
               value={opts.tuHoaSchool}
               onChange={(e) => updateOption({ tuHoaSchool: e.target.value as TuHoaSchool })}
               className={`${inputCls} py-1.5 text-xs`}
             >
-              <option value="vn" className="bg-[#080d1d]">Chuẩn Nam phái VN</option>
-              <option value="toan_thu" className="bg-[#080d1d]">Dị bản Toàn Thư (Canh/Nhâm)</option>
+              <option value="vn" className="bg-[#080d1d]">Chuẩn Nam phái VN (Tân Biên)</option>
+              <option value="toan_thu" className="bg-[#080d1d]">Toàn Thư (Trần Đoàn)</option>
             </select>
           </div>
           <div>

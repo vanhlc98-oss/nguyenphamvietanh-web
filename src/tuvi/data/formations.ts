@@ -194,7 +194,7 @@ export const FORMATION_RULES: readonly FormationRule[] = [
       if (menh.branchIndex !== 6 || !hasStar(menh, 'thai_duong')) return noMatch();
       return {
         matched: true,
-        grade: hasStar(menh, 'hoa_ky') || countSatInTPTC(chart, 6) >= 3 ? 'ban' : 'dac',
+        grade: starsInPalace(menh).some((s) => s.tuHoa === 'ky') || countSatInTPTC(chart, 6) >= 3 ? 'ban' : 'dac',
         evidence: 'Thái Dương đơn thủ tọa Mệnh tại cung Ngọ.',
       };
     },
@@ -377,7 +377,7 @@ export const FORMATION_RULES: readonly FormationRule[] = [
         evidence: `Tam phương tứ chính Mệnh (${chart.palaces[m].branchName}) hội đủ Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương.`,
       };
     },
-    interpretation: 'Cách cục kinh điển của giới chuyên gia, công chức, giáo dục, nghiên cứu, tư vấn và hoạch định hệ thống. Bền bỉ, trọng đạo lý hơn phiêu lưu.',
+    interpretation: 'Nhóm khí chất phổ biến (~1/3 lá số khi xét rộng tam phương tứ chính) hợp vai trò chuyên gia, công chức, giáo dục, nghiên cứu, tư vấn và hoạch định hệ thống. Bền bỉ, trọng đạo lý hơn phiêu lưu.',
     advice: 'Phù hợp xây dựng chuyên môn sâu và vị trí vững chắc trong tổ chức.',
   },
   {

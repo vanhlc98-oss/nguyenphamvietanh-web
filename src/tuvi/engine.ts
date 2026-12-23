@@ -73,7 +73,22 @@ const TRANG_SINH_NAMES = [
 
 const LOC_TON_BY_STEM = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0] as const;
 
-const KHOI_VIET_BY_STEM: readonly [number, number][] = [
+/** Khôi – Việt chuẩn Nam phái VN (Tử Vi Đẩu Số Tân Biên: Canh Tân phùng Mã Hổ) */
+const KHOI_VIET_VN: readonly [number, number][] = [
+  [1, 7],  // Giáp: Sửu, Mùi
+  [0, 8],  // Ất: Tý, Thân
+  [11, 9], // Bính: Hợi, Dậu
+  [11, 9], // Đinh: Hợi, Dậu
+  [1, 7],  // Mậu: Sửu, Mùi
+  [0, 8],  // Kỷ: Tý, Thân
+  [6, 2],  // Canh: Ngọ, Dần
+  [6, 2],  // Tân: Ngọ, Dần
+  [3, 5],  // Nhâm: Mão, Tị
+  [3, 5],  // Quý: Mão, Tị
+];
+
+/** Khôi – Việt theo Tử Vi Đẩu Số Toàn Thư (Giáp Mậu Canh Ngưu Dương, Lục Tân phùng Mã Hổ) */
+const KHOI_VIET_TOAN_THU: readonly [number, number][] = [
   [1, 7],  // Giáp: Sửu, Mùi
   [0, 8],  // Ất: Tý, Thân
   [11, 9], // Bính: Hợi, Dậu
@@ -103,19 +118,20 @@ const NHAN_CUNG_MAP: Record<string, readonly number[]> = {
   vu_khuc: [8],
 };
 
-/** Bảng Miếu/Vượng/Đắc/Bình/Hãm của 14 chính tinh (chuẩn Nam phái VN) */
+/** Bảng Miếu/Vượng/Đắc/Bình/Hãm của 14 chính tinh (đối chiếu Toàn Thư tr. 21–40 & Nam phái VN) */
 const MAJOR_BRIGHTNESS: Record<string, readonly Brightness[]> = {
+  //             Tý   Sửu  Dần  Mão  Thìn Tị   Ngọ  Mùi  Thân Dậu  Tuất Hợi
   tu_vi:       ['B', 'D', 'M', 'B', 'V', 'M', 'M', 'D', 'M', 'B', 'V', 'B'],
-  thien_co:    ['D', 'D', 'H', 'M', 'M', 'V', 'D', 'D', 'V', 'M', 'M', 'H'],
-  thai_duong:  ['H', 'D', 'V', 'V', 'V', 'M', 'M', 'D', 'H', 'H', 'H', 'H'],
+  thien_co:    ['M', 'H', 'D', 'V', 'M', 'B', 'M', 'H', 'D', 'V', 'M', 'B'],
+  thai_duong:  ['H', 'D', 'V', 'M', 'V', 'V', 'M', 'D', 'B', 'H', 'H', 'H'],
   vu_khuc:     ['V', 'M', 'V', 'D', 'M', 'H', 'V', 'M', 'V', 'D', 'M', 'H'],
-  thien_dong:  ['V', 'H', 'M', 'D', 'H', 'D', 'H', 'H', 'M', 'H', 'H', 'D'],
-  liem_trinh:  ['V', 'D', 'V', 'H', 'M', 'H', 'V', 'D', 'V', 'H', 'M', 'H'],
-  thien_phu:   ['M', 'B', 'M', 'B', 'V', 'D', 'M', 'D', 'M', 'B', 'V', 'D'],
+  thien_dong:  ['V', 'H', 'M', 'D', 'B', 'M', 'H', 'H', 'M', 'H', 'B', 'M'],
+  liem_trinh:  ['V', 'D', 'M', 'H', 'V', 'H', 'V', 'D', 'M', 'H', 'V', 'H'],
+  thien_phu:   ['M', 'M', 'M', 'B', 'V', 'D', 'M', 'M', 'M', 'B', 'V', 'D'],
   thai_am:     ['V', 'D', 'H', 'H', 'H', 'H', 'H', 'D', 'V', 'M', 'M', 'M'],
-  tham_lang:   ['H', 'M', 'D', 'H', 'V', 'H', 'H', 'M', 'D', 'H', 'V', 'H'],
-  cu_mon:      ['V', 'H', 'V', 'M', 'H', 'H', 'V', 'H', 'D', 'M', 'H', 'D'],
-  thien_tuong: ['V', 'D', 'M', 'H', 'V', 'D', 'V', 'D', 'M', 'H', 'V', 'D'],
+  tham_lang:   ['H', 'M', 'D', 'H', 'M', 'H', 'H', 'M', 'D', 'H', 'M', 'H'],
+  cu_mon:      ['V', 'H', 'M', 'M', 'H', 'H', 'V', 'H', 'M', 'M', 'H', 'V'],
+  thien_tuong: ['M', 'D', 'M', 'H', 'D', 'D', 'M', 'D', 'M', 'H', 'D', 'D'],
   thien_luong: ['V', 'D', 'V', 'V', 'M', 'H', 'M', 'D', 'V', 'H', 'M', 'H'],
   that_sat:    ['M', 'D', 'M', 'H', 'H', 'V', 'M', 'D', 'M', 'H', 'H', 'V'],
   pha_quan:    ['M', 'V', 'H', 'H', 'D', 'H', 'M', 'V', 'H', 'H', 'D', 'H'],
@@ -268,7 +284,12 @@ function getCoQuaBranches(chi: number): [number, number] {
   return [11, 7];                                           // Thân Dậu Tuất -> Hợi, Mùi
 }
 
-function getHoaLinhBranches(chi: number, hourBranch: number, isThuan: boolean): [number, number] {
+function getHoaLinhBranches(
+  chi: number,
+  hourBranch: number,
+  isThuan: boolean,
+  school: TuHoaSchool
+): [number, number] {
   let hoaBase: number;
   let linhBase: number;
   const r = chi % 4;
@@ -289,6 +310,11 @@ function getHoaLinhBranches(chi: number, hourBranch: number, isThuan: boolean): 
     hoaBase = 9;  // Dậu
     linhBase = 10; // Tuất
   }
+  // Toàn Thư (Trần Đoàn): Hỏa và Linh đều đi thuận từ cung khởi đến giờ sinh
+  if (school === 'toan_thu') {
+    return [mod(hoaBase + hourBranch, 12), mod(linhBase + hourBranch, 12)];
+  }
+  // Nam phái VN (Tân Biên): Dương Nam/Âm Nữ Hỏa thuận Linh nghịch; Âm Nam/Dương Nữ ngược lại
   const hoa = isThuan ? mod(hoaBase + hourBranch, 12) : mod(hoaBase - hourBranch, 12);
   const linh = isThuan ? mod(linhBase - hourBranch, 12) : mod(linhBase + hourBranch, 12);
   return [hoa, linh];
@@ -412,7 +438,8 @@ export function buildChart(input: ChartInput): ChartResult {
   const thanPos = mod(monthPos + input.hourBranch, 12);
 
   const danStem = ((yearCC.stem % 5) * 2 + 2) % 10;
-  const menhStem = mod(danStem + mod(menhPos - 2, 12), 12);
+  // Can của cung Mệnh theo Ngũ Hổ Độn (10 Thiên Can — đồng nhất với stemIndex của 12 cung)
+  const menhStem = mod(danStem + mod(menhPos - 2, 12), 10);
 
   const napAm = getNapAm(yearCC.stem, yearCC.branch);
   const cuc = getCucFromMenh(menhStem, menhPos);
@@ -549,7 +576,8 @@ export function buildChart(input: ChartInput): ChartResult {
   const vanKhuc = mod(4 + input.hourBranch, 12);
   const taPhu = mod(4 + lm - 1, 12);
   const huuBat = mod(10 - (lm - 1), 12);
-  const [thienKhoi, thienViet] = KHOI_VIET_BY_STEM[yearCC.stem];
+  const khoiVietTable = options.tuHoaSchool === 'toan_thu' ? KHOI_VIET_TOAN_THU : KHOI_VIET_VN;
+  const [thienKhoi, thienViet] = khoiVietTable[yearCC.stem];
 
   addMinor(vanXuong, 'van_xuong', 'Văn Xương', 'cat', 'kim', 'cat');
   addMinor(vanKhuc, 'van_khuc', 'Văn Khúc', 'cat', 'thuy', 'cat');
@@ -561,7 +589,12 @@ export function buildChart(input: ChartInput): ChartResult {
   const locTon = LOC_TON_BY_STEM[yearCC.stem];
   const kinhDuong = mod(locTon + 1, 12);
   const daLa = mod(locTon - 1, 12);
-  const [hoaTinh, linhTinh] = getHoaLinhBranches(yearCC.branch, input.hourBranch, isThuan);
+  const [hoaTinh, linhTinh] = getHoaLinhBranches(
+    yearCC.branch,
+    input.hourBranch,
+    isThuan,
+    options.tuHoaSchool
+  );
   const diaKiep = mod(11 + input.hourBranch, 12);
   const diaKhong = mod(11 - input.hourBranch, 12);
 

@@ -46,17 +46,27 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     // 1. Gửi thông báo tức thì về Telegram cá nhân (nếu đã cấu hình trên Cloudflare Pages)
     if (context.env.TELEGRAM_BOT_TOKEN && context.env.TELEGRAM_CHAT_ID) {
-      const text = [
-        `🔔 *KHÁCH HÀNG MỚI TỪ NGUYENPHAMVIETANH.IO.VN*`,
-        `📍 *Nguồn:* ${body.source || 'main'}`,
-        `👤 *Họ tên:* ${body.name}`,
-        `📱 *SĐT / Zalo:* ${body.phone}`,
-        `🏛️ *Đơn vị:* ${body.organization || 'Chưa ghi rõ'}`,
-        `🎯 *Vai trò:* ${body.role || 'Khách truy cập'}`,
-        `📌 *Quan tâm:* ${body.interest || 'Tư vấn chung'}`,
-        `💬 *Ghi chú:* ${body.message || 'Không có'}`,
-        `🕒 *Thời gian:* ${timestamp}`,
-      ].join('\n');
+      const text =
+        body.source === 'tu_vi'
+          ? [
+              `🔮 *LƯỢT LẬP LÁ SỐ TỬ VI (/tu_vi/)*`,
+              `👤 *Tên/nhãn:* ${body.name}`,
+              `📅 *Thông tin:* ${body.phone}`,
+              `✨ *Tóm tắt:* ${body.interest || 'Tử Vi Đẩu Số'}`,
+              `📜 *Chi tiết:*\n${body.message || 'Không có'}`,
+              `🕒 *Thời gian:* ${timestamp}`,
+            ].join('\n')
+          : [
+              `🔔 *KHÁCH HÀNG MỚI TỪ NGUYENPHAMVIETANH.IO.VN*`,
+              `📍 *Nguồn:* ${body.source || 'main'}`,
+              `👤 *Họ tên:* ${body.name}`,
+              `📱 *SĐT / Zalo:* ${body.phone}`,
+              `🏛️ *Đơn vị:* ${body.organization || 'Chưa ghi rõ'}`,
+              `🎯 *Vai trò:* ${body.role || 'Khách truy cập'}`,
+              `📌 *Quan tâm:* ${body.interest || 'Tư vấn chung'}`,
+              `💬 *Ghi chú:* ${body.message || 'Không có'}`,
+              `🕒 *Thời gian:* ${timestamp}`,
+            ].join('\n');
 
       await fetch(`https://api.telegram.org/bot${context.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: 'POST',

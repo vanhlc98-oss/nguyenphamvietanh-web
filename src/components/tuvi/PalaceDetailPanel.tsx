@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { BookOpen, ChevronDown, ChevronUp, Compass, Info, Sparkles, TriangleAlert } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { BookOpen, ChevronDown, ChevronUp, Compass, Info, Sparkles, TriangleAlert, X } from 'lucide-react';
+import { MINOR_STAR_PROFILES } from '../../tuvi/data/stars.ts';
 import type { PalaceAnalysis } from '../../tuvi/matcher.ts';
 import type { Palace } from '../../tuvi/types.ts';
 import {
@@ -17,6 +18,16 @@ interface PalaceDetailPanelProps {
 
 export const PalaceDetailPanel: React.FC<PalaceDetailPanelProps> = ({ palace, analysis }) => {
   const [showVerses, setShowVerses] = useState(false);
+  const [activeMinorId, setActiveMinorId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setActiveMinorId(null);
+  }, [palace.branchIndex]);
+
+  const activeMinorStar = activeMinorId
+    ? palace.minorStars.find((s) => s.id === activeMinorId) ?? null
+    : null;
+  const activeMinorProfile = activeMinorId ? MINOR_STAR_PROFILES[activeMinorId] ?? null : null;
 
   return (
     <div className={`${GLASS_CARD} p-4 sm:p-5`}>
@@ -101,6 +112,77 @@ export const PalaceDetailPanel: React.FC<PalaceDetailPanelProps> = ({ palace, an
           </span>
         )}
       </div>
+
+      {/* Toàn bộ phụ tinh tại bản cung (bấm để xem nghĩa ngắn) */}
+      {palace.minorStars.length > 0 && (
+        <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.02] p-3">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-400">
+            <span className="font-medium">
+              Toàn bộ phụ tinh tại cung ({palace.minorStars.length} sao):
+            </span>
+            <span className="text-[10px] text-slate-500">Bấm từng sao để xem ý nghĩa</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {palace.minorStars.map((s) => {
+              const isSelected = activeMinorId === s.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveMinorId((prev) => (prev === s.id ? null : s.id))}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] transition ${
+                    isSelected
+                      ? 'border-amber-200/70 bg-amber-300/20 text-amber-100 shadow-[0_0_12px_rgba(251,191,36,0.2)]'
+                      : s.nature === 'hung'
+                        ? 'border-rose-400/20 bg-rose-500/[0.07] text-rose-200/90 hover:border-rose-300/45'
+                        : 'border-white/10 bg-white/[0.04] hover:border-amber-200/35'
+                  }`}
+                >
+                  <span className={isSelected || s.nature === 'hung' ? '' : ELEMENT_TEXT_CLASS[s.element]}>
+                    {s.name}
+                  </span>
+                  {s.tuHoa && (
+                    <span className={`rounded border px-1 text-[9px] ${TU_HOA_BADGE[s.tuHoa].cls}`}>
+                      {TU_HOA_BADGE[s.tuHoa].label}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          {activeMinorStar && activeMinorProfile && (
+            <div className="mt-2.5 rounded-lg border border-amber-200/25 bg-[#090f20]/85 p-2.5 text-xs">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="font-semibold text-amber-100">{activeMinorProfile.name}</span>
+                  <span className="ml-2 text-[11px] text-amber-200/75">
+                    {activeMinorProfile.archetype}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveMinorId(null)}
+                  aria-label="Đóng chi tiết phụ tinh"
+                  className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-slate-100"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              <p className="mt-1 leading-relaxed text-slate-300">{activeMinorProfile.summary}</p>
+              {activeMinorProfile.positiveTraits[0] && (
+                <p className="mt-1 text-[11px] text-emerald-200/90">
+                  • Điểm thuận: {activeMinorProfile.positiveTraits[0]}
+                </p>
+              )}
+              {activeMinorProfile.cautions[0] && (
+                <p className="mt-0.5 text-[11px] text-amber-200/85">
+                  • Lưu ý: {activeMinorProfile.cautions[0]}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {analysis.borrowedNote && (
         <div className="mt-3 flex items-start gap-2 rounded-xl border border-sky-300/20 bg-sky-400/10 p-2.5 text-xs text-sky-100/90">

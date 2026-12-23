@@ -61,7 +61,7 @@ export function buildAiPrompt(
   lines.push(`- Cục: ${chart.cucName} (${chart.menhCucRelation.label})`);
   lines.push(`- Mệnh chủ: ${chart.menhChu} | Thân chủ: ${chart.thanChu} | Thân cư: ${chart.thanPalaceName}`);
   lines.push(`- Tuần: ${chart.palaces[chart.tuanBranches[0]].branchName}–${chart.palaces[chart.tuanBranches[1]].branchName} | Triệt: ${chart.palaces[chart.trietBranches[0]].branchName}–${chart.palaces[chart.trietBranches[1]].branchName}`);
-  lines.push(`- Khởi Đại hạn: ${chart.options.daiHanStart === 'menh' ? 'Chuẩn VN (từ Mệnh)' : 'Đối chiếu Toàn Thư (từ Phụ Mẫu/Huynh Đệ)'} | Tứ Hóa: ${chart.options.tuHoaSchool === 'vn' ? 'Chuẩn VN' : 'Dị bản Toàn Thư'}`);
+  lines.push(`- Khởi Đại hạn: ${chart.options.daiHanStart === 'menh' ? 'Chuẩn VN (từ Mệnh)' : 'Đối chiếu Toàn Thư (từ Phụ Mẫu/Huynh Đệ)'} | Hệ phái an sao: ${chart.options.tuHoaSchool === 'vn' ? 'Chuẩn Nam phái VN (Tân Biên)' : 'Toàn Thư (Trần Đoàn)'}`);
   lines.push('');
 
   lines.push('## 2. ĐÁNH GIÁ NHANH (TỨ YẾU – BÁT PHÁP)');
